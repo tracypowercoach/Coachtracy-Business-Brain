@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coachtracy · Ikigai Blueprint · June 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --purple: #7F77DD;
+    --purple-light: #EEEDFE;
+    --purple-mid: #AFA9EC;
+    --purple-dark: #3C3489;
+    --purple-deep: #26215C;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #5DCAA5;
+    --teal-dark: #085041;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --coral-mid: #F0997B;
+    --coral-dark: #4A1B0C;
+    --pink: #D4537E;
+    --pink-light: #FBEAF0;
+    --pink-mid: #ED93B1;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --amber-dark: #412402;
+    --gray-50: #F7F6F2;
+    --gray-100: #EEECEA;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --white: #FFFFFF;
+    --text: #1A1A18;
+    --text2: #5F5E5A;
+    --text3: #888780;
+    --border: #E5E3DC;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #FAFAF7;
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scaleBloom { from { opacity: 0; transform: scale(0.7) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+  @keyframes float { 0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  @keyframes slideBar { from { width: 0; } to { width: var(--bar-w, 100%); } }
+  @keyframes petals { 0%,100% { transform: translateY(0) scale(1); opacity: 0.4; } 50% { transform: translateY(-14px) scale(1.05); opacity: 0.6; } }
+  @keyframes orbitPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.04); opacity: 0.85; } }
+  @keyframes drawCircle { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    border-radius: 50% 10% 50% 10%;
+    animation: petals 5s ease-in-out infinite;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    border: 0.5px solid var(--teal-mid);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.8s 0.2s both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+    animation: scaleBloom 0.9s 0.4s both;
+    letter-spacing: -0.5px;
+  }
+  .hero-role {
+    font-size: 14px;
+    color: var(--text3);
+    margin-bottom: 2.5rem;
+    animation: fadeIn 0.8s 0.6s both;
+  }
+  .hero-sentence {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    animation: fadeUp 0.9s 0.7s both;
+  }
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    animation: fadeIn 0.8s 1.3s both;
+  }
+  .hero-ornament span {
+    height: 1px;
+    width: 60px;
+    background: var(--purple-mid);
+    display: block;
+  }
+  .hero-ornament i {
+    color: var(--purple);
+    font-size: 18px;
+  }
+
+  /* ── IKIGAI SVG SECTION ── */
+  .ikigai-section {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ikigai-svg-wrap {
+    max-width: 420px;
+    width: 100%;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 2.5rem 0 0;
+  }
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .sec-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-weight: 500;
+  }
+  .sec-divider {
+    height: 0.5px;
+    background: var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── LETTER ── */
+  .letter-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .letter-card p { margin-bottom: 1.25rem; }
+  .letter-card p:last-child { margin-bottom: 0; }
+  .drop-cap {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 52px;
+    line-height: 0.82;
+    float: left;
+    margin: 6px 10px 0 0;
+    color: var(--purple);
+  }
+
+  /* ── ARCHETYPE ── */
+  .arch-hero {
+    background: linear-gradient(135deg, #EEEDFE 0%, #F5F4FE 100%);
+    border: 0.5px solid var(--purple-mid);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+  .arch-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    color: var(--purple-deep);
+    margin-bottom: 0.35rem;
+  }
+  .arch-tagline {
+    font-size: 14px;
+    color: var(--purple-dark);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+  .arch-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .arch-item {
+    background: rgba(255,255,255,0.7);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    border: 0.5px solid var(--purple-mid);
+  }
+  .arch-key {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--purple);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .arch-val { font-size: 13px; color: var(--purple-deep); line-height: 1.55; }
+
+  /* ── 4 CIRCLES ── */
+  .circles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+    margin-bottom: 0.875rem;
+  }
+  .c-card {
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    border: 0.5px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .c-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .c-love { background: var(--purple-light); border-color: var(--purple-mid); }
+  .c-good { background: var(--teal-light); border-color: var(--teal-mid); }
+  .c-need { background: var(--coral-light); border-color: var(--coral-mid); }
+  .c-paid { background: var(--amber-light); border-color: var(--amber-mid); }
+  .c-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    margin-bottom: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .c-love .c-title { color: var(--purple-deep); }
+  .c-good .c-title { color: var(--teal-dark); }
+  .c-need .c-title { color: var(--coral-dark); }
+  .c-paid .c-title { color: var(--amber-dark); }
+  .c-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .c-love .c-dot { background: var(--purple); }
+  .c-good .c-dot { background: var(--teal); }
+  .c-need .c-dot { background: var(--coral); }
+  .c-paid .c-dot { background: var(--amber); }
+  .c-items { font-size: 13px; line-height: 1.85; }
+  .c-love .c-items { color: var(--purple-dark); }
+  .c-good .c-items { color: var(--teal-dark); }
+  .c-need .c-items { color: #993C1D; }
+  .c-paid .c-items { color: var(--amber); }
+
+  /* ── OVERLAPS ── */
+  .overlap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+  .ov-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: transform 0.2s ease;
+  }
+  .ov-card:hover { transform: translateY(-2px); }
+  .ov-bar {
+    height: 3px;
+    border-radius: 2px;
+    margin-bottom: 0.875rem;
+    animation: slideBar 1s ease both;
+  }
+  .ov-passion .ov-bar { background: var(--purple); }
+  .ov-mission .ov-bar { background: var(--teal); }
+  .ov-vocation .ov-bar { background: var(--coral); }
+  .ov-profession .ov-bar { background: var(--amber); }
+  .ov-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+  .ov-desc { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+  /* ── NICHE ── */
+  .niche-box {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .niche-row { margin-bottom: 1.25rem; }
+  .niche-row:last-of-type { margin-bottom: 1.5rem; }
+  .niche-key {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .niche-val { font-size: 14px; color: var(--text); line-height: 1.7; }
+  .test-phrase {
+    background: var(--purple-light);
+    border-left: 3px solid var(--purple);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    color: var(--purple-dark);
+    line-height: 1.7;
+  }
+
+  /* ── ONE THING ── */
+  .one-thing {
+    background: var(--teal-light);
+    border: 0.5px solid var(--teal-mid);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+  .ot-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  .ot-sentence {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    color: var(--teal-dark);
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+  .ot-why { font-size: 13px; color: var(--teal-dark); line-height: 1.75; margin-bottom: 1.5rem; opacity: 0.9; }
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .ac {
+    background: rgba(255,255,255,0.8);
+    border: 0.5px solid var(--teal-mid);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+  .ac-when {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--teal); margin-bottom: 0.4rem; font-weight: 500;
+  }
+  .ac-text { font-size: 12px; color: var(--teal-dark); line-height: 1.55; }
+
+  /* ── BIZ CARDS ── */
+  .biz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }
+  .biz {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem;
+    transition: transform 0.2s ease;
+  }
+  .biz:hover { transform: translateY(-2px); }
+  .biz-icon { font-size: 20px; margin-bottom: 0.75rem; }
+  .biz-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+  .biz-text { font-size: 12px; color: var(--text2); line-height: 1.65; }
+
+  /* ── PILLARS ── */
+  .pillar {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem;
+    margin-bottom: 0.875rem;
+    transition: transform 0.2s ease;
+    border-left: 3px solid transparent;
+  }
+  .pillar:hover { transform: translateY(-2px); }
+  .p1 { border-left-color: var(--purple); }
+  .p2 { border-left-color: var(--teal); }
+  .p3 { border-left-color: var(--coral); }
+  .pillar-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 0.875rem; }
+  .pillar-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; flex-shrink: 0;
+  }
+  .p1 .pillar-num { background: var(--purple-light); color: var(--purple-dark); }
+  .p2 .pillar-num { background: var(--teal-light); color: var(--teal-dark); }
+  .p3 .pillar-num { background: var(--coral-light); color: var(--coral-dark); }
+  .pillar-title { font-size: 14px; font-weight: 500; color: var(--text); }
+  .pillar-posts { list-style: none; font-size: 13px; color: var(--text2); line-height: 1.9; }
+  .pillar-posts li { padding-left: 1.25rem; position: relative; }
+  .pillar-posts li::before { content: "—"; position: absolute; left: 0; color: var(--text3); }
+
+  /* ── MONO ── */
+  .mono-grid { display: grid; grid-template-columns: 1fr; gap: 0.875rem; }
+  .mono {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    border-left: 3px solid var(--teal);
+    transition: transform 0.2s ease;
+  }
+  .mono:hover { transform: translateY(-2px); }
+  .m2 { border-left-color: var(--purple); }
+  .m3 { border-left-color: var(--coral); }
+  .mono-path {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text3); margin-bottom: 0.25rem; font-weight: 500;
+  }
+  .mono-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+  .mono-proj { font-size: 13px; color: var(--teal); margin-bottom: 0.75rem; font-weight: 500; }
+  .m2 .mono-proj { color: var(--purple); }
+  .m3 .mono-proj { color: var(--coral); }
+  .mono-acts { font-size: 13px; color: var(--text2); line-height: 1.85; }
+
+  /* ── AI CARDS ── */
+  .ai-card {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem;
+    margin-bottom: 0.875rem; display: flex; gap: 1.1rem; align-items: flex-start;
+    transition: transform 0.2s ease;
+  }
+  .ai-card:hover { transform: translateY(-2px); }
+  .ai-icon {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px;
+  }
+  .ai-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+  .ai-out { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 0.4rem; }
+  .ai-why { font-size: 12px; color: var(--text3); font-style: italic; line-height: 1.5; }
+
+  /* ── ORBIT ── */
+  .orbit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }
+  .orb {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.1rem 1.25rem;
+    transition: transform 0.2s ease;
+  }
+  .orb:hover { transform: translateY(-2px); }
+  .orb.span2 { grid-column: span 2; }
+  .orb-role {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text3); margin-bottom: 0.4rem; font-weight: 500;
+  }
+  .orb-text { font-size: 13px; color: var(--text); line-height: 1.65; }
+
+  /* ── ENERGY ── */
+  .energy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }
+  .en {
+    border-radius: var(--radius); padding: 1.4rem; border: 0.5px solid transparent;
+  }
+  .en-feed { background: var(--teal-light); border-color: var(--teal-mid); }
+  .en-drain { background: var(--coral-light); border-color: var(--coral-mid); }
+  .en-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 500; margin-bottom: 0.875rem;
+  }
+  .en-feed .en-label { color: var(--teal-dark); }
+  .en-drain .en-label { color: var(--coral-dark); }
+  .en-items { font-size: 13px; line-height: 1.9; }
+  .en-feed .en-items { color: var(--teal-dark); }
+  .en-drain .en-items { color: #993C1D; }
+
+  /* ── STOP ── */
+  .stop-list { list-style: none; }
+  .stop-list li {
+    display: flex; gap: 0.875rem; padding: 0.875rem 0;
+    border-bottom: 0.5px solid var(--border); align-items: flex-start;
+  }
+  .stop-list li:last-child { border-bottom: none; }
+  .stop-x { color: var(--coral); font-size: 14px; font-weight: 500; flex-shrink: 0; margin-top: 1px; }
+  .stop-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+  /* ── HORIZONS ── */
+  .horizon-text { font-size: 14px; line-height: 1.9; color: var(--text); }
+  .horizon-text p { margin-bottom: 1.25rem; }
+  .horizon-text p:last-child { margin-bottom: 0; }
+
+  /* ── QUOTES ── */
+  .quote-card {
+    background: var(--gray-50); border-radius: var(--radius);
+    padding: 2rem; margin-bottom: 0.875rem; position: relative; overflow: hidden;
+    border: 0.5px solid var(--gray-200);
+  }
+  .q-mark {
+    position: absolute; top: 0.5rem; left: 1.25rem;
+    font-size: 80px; line-height: 1;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--gray-200); pointer-events: none;
+  }
+  .q-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic; font-size: 16px; line-height: 1.8;
+    color: var(--text); position: relative; z-index: 1; padding-left: 0.5rem;
+  }
+  .q-attr { font-size: 12px; color: var(--text3); margin-top: 1rem; padding-left: 0.5rem; }
+
+  /* ── MANTRA ── */
+  .mantra-box {
+    background: var(--purple-light);
+    border: 0.5px solid var(--purple-mid);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem; text-align: center;
+  }
+  .mantra-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--purple); margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .mantra-line {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic; font-size: 17px; color: var(--purple-dark);
+    line-height: 1.9;
+  }
+
+  /* ── BOOKS ── */
+  .book-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  .book {
+    background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1rem 1.25rem;
+    display: flex; gap: 0.875rem; align-items: flex-start;
+    transition: transform 0.2s ease;
+  }
+  .book:hover { transform: translateX(4px); }
+  .book-badge {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 20px; flex-shrink: 0; margin-top: 2px; font-weight: 500;
+  }
+  .bb-book { background: var(--purple-light); color: var(--purple-dark); }
+  .bb-pod { background: var(--teal-light); color: var(--teal-dark); }
+  .book-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+  .book-why { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+  /* ── CLOSING ── */
+  .closing-steps {
+    list-style: none; background: var(--white); border: 0.5px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .cs {
+    display: flex; gap: 1.25rem; padding: 1.1rem 1.4rem;
+    border-bottom: 0.5px solid var(--border); align-items: flex-start;
+  }
+  .cs:last-child { border-bottom: none; }
+  .cs-when {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text3); min-width: 76px; padding-top: 2px; flex-shrink: 0; font-weight: 500;
+  }
+  .cs-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+  /* ── COMPASS ── */
+  .compass {
+    text-align: center; padding: 2.5rem 1rem 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic; font-size: 15px; color: var(--text3);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--white); border-top: 1px solid var(--border);
+    padding: 2rem; text-align: center; margin-top: 3rem;
+  }
+  .footer p { font-size: 12px; color: var(--text3); line-height: 1.6; }
+  .footer-brand { font-size: 13px; font-weight: 500; color: var(--purple-dark); margin-bottom: 0.25rem; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .reveal { opacity: 1; transform: none; }
+    .section { page-break-inside: avoid; }
+    .petal { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .arch-cols, .circles-grid, .overlap-grid, .biz-grid, .actions,
+    .orbit-grid, .energy-grid { grid-template-columns: 1fr; }
+    .orb.span2 { grid-column: span 1; }
+    .hero-name { font-size: 36px; }
+    .hero-sentence { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="petal" style="width:100px;height:100px;background:#EEEDFE;opacity:0.45;top:-25px;left:8%;animation-delay:0s;animation-duration:5.5s"></div>
+    <div class="petal" style="width:65px;height:65px;background:#E1F5EE;opacity:0.4;top:15px;right:10%;animation-delay:1.2s;animation-duration:4.5s"></div>
+    <div class="petal" style="width:45px;height:45px;background:#FBEAF0;opacity:0.35;bottom:25px;left:5%;animation-delay:2.5s;animation-duration:6s"></div>
+    <div class="petal" style="width:80px;height:80px;background:#FAEEDA;opacity:0.3;bottom:-15px;right:7%;animation-delay:0.8s;animation-duration:5s"></div>
+    <div class="petal" style="width:35px;height:35px;background:#FAECE7;opacity:0.35;top:40%;left:2%;animation-delay:3s;animation-duration:4s"></div>
+    <div class="petal" style="width:55px;height:55px;background:#EEEDFE;opacity:0.25;bottom:40%;right:3%;animation-delay:1.8s;animation-duration:5.5s"></div>
+  </div>
+  <div class="hero-badge">Ikigai Blueprint · MindSpark Coaching · June 2026</div>
+  <div class="hero-name">Coachtracy</div>
+  <div class="hero-role">Child transformational coach · Penang, Malaysia</div>
+  <div class="hero-sentence">"I create safe spaces for children and adults to rediscover who they truly are — so they move from silence and self-doubt into confident, peaceful, creative lives — through radical belief in their potential, vulnerable presence, and the quiet power of a single question."</div>
+  <div class="hero-ornament">
+    <span></span>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <path d="M9 1 L10.5 7 L16 7 L11.5 10.5 L13 16.5 L9 13 L5 16.5 L6.5 10.5 L2 7 L7.5 7 Z" fill="#AFA9EC" stroke="#7F77DD" stroke-width="0.5"/>
+    </svg>
+    <span></span>
+  </div>
+</div>
+
+<!-- IKIGAI VISUAL -->
+<div class="ikigai-section">
+  <div class="ikigai-svg-wrap">
+    <svg viewBox="0 0 400 380" width="100%" style="display:block">
+      <defs>
+        <style>
+          .ik-c { opacity: 0; animation: fadeIn 0.7s ease forwards; }
+          .ik-ctr { opacity: 0; animation: scaleBloom 0.8s 1.8s ease forwards; }
+          .ik-t { font-family: 'Inter', sans-serif; }
+          @keyframes fadeIn { to { opacity: 1; } }
+          @keyframes scaleBloom { from { opacity:0; transform-origin:center; transform:scale(0.5); } to { opacity:1; transform:scale(1); } }
+        </style>
+      </defs>
+      <circle cx="155" cy="155" r="110" fill="#EEEDFE" fill-opacity="0.8" stroke="#AFA9EC" stroke-width="1" class="ik-c" style="animation-delay:0.3s"/>
+      <circle cx="245" cy="155" r="110" fill="#E1F5EE" fill-opacity="0.8" stroke="#5DCAA5" stroke-width="1" class="ik-c" style="animation-delay:0.7s"/>
+      <circle cx="155" cy="235" r="110" fill="#FAECE7" fill-opacity="0.8" stroke="#F0997B" stroke-width="1" class="ik-c" style="animation-delay:1.1s"/>
+      <circle cx="245" cy="235" r="110" fill="#FAEEDA" fill-opacity="0.8" stroke="#EF9F27" stroke-width="1" class="ik-c" style="animation-delay:1.5s"/>
+      <circle cx="200" cy="195" r="48" fill="white" stroke="#7F77DD" stroke-width="1.5" class="ik-ctr"/>
+      <text x="200" y="188" text-anchor="middle" class="ik-t" font-size="11" fill="#888780" style="opacity:0;animation:fadeIn 0.5s 2.4s forwards">Your</text>
+      <text x="200" y="205" text-anchor="middle" class="ik-t" font-size="15" font-weight="600" fill="#3C3489" style="opacity:0;animation:fadeIn 0.5s 2.6s forwards">Ikigai</text>
+      <text x="88" y="120" text-anchor="middle" class="ik-t" font-size="11" fill="#888780" style="opacity:0;animation:fadeIn 0.5s 1.6s forwards">What you</text>
+      <text x="88" y="134" text-anchor="middle" class="ik-t" font-size="12" font-weight="600" fill="#3C3489" style="opacity:0;animation:fadeIn 0.5s 1.7s forwards">love</text>
+      <text x="312" y="120" text-anchor="middle" class="ik-t" font-size="11" fill="#888780" style="opacity:0;animation:fadeIn 0.5s 1.6s forwards">What you're</text>
+      <text x="312" y="134" text-anchor="middle" class="ik-t" font-size="12" font-weight="600" fill="#085041" style="opacity:0;animation:fadeIn 0.5s 1.7s forwards">good at</text>
+      <text x="88" y="282" text-anchor="middle" class="ik-t" font-size="11" fill="#888780" style="opacity:0;animation:fadeIn 0.5s 1.6s forwards">What the</text>
+      <text x="88" y="296" text-anchor="middle" class="ik-t" font-size="12" font-weight="600" fill="#4A1B0C" style="opacity:0;animation:fadeIn 0.5s 1.7s forwards">world needs</text>
+      <text x="312" y="282" text-anchor="middle" class="ik-t" font-size="11" fill="#888780" style="opacity:0;animation:fadeIn 0.5s 1.6s forwards">What you can</text>
+      <text x="312" y="296" text-anchor="middle" class="ik-t" font-size="12" font-weight="600" fill="#412402" style="opacity:0;animation:fadeIn 0.5s 1.7s forwards">be paid for</text>
+      <text x="200" y="148" text-anchor="middle" class="ik-t" font-size="10" fill="#534AB7" style="opacity:0;animation:fadeIn 0.4s 2s forwards">Passion</text>
+      <text x="148" y="195" text-anchor="middle" class="ik-t" font-size="10" fill="#993C1D" style="opacity:0;animation:fadeIn 0.4s 2s forwards">Mission</text>
+      <text x="252" y="195" text-anchor="middle" class="ik-t" font-size="10" fill="#085041" style="opacity:0;animation:fadeIn 0.4s 2s forwards">Vocation</text>
+      <text x="200" y="246" text-anchor="middle" class="ik-t" font-size="10" fill="#854F0B" style="opacity:0;animation:fadeIn 0.4s 2s forwards">Profession</text>
+    </svg>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- SECTION 1: THE LETTER -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">1</div>
+    <div class="sec-label">A letter to you</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="letter-card">
+    <p><span class="drop-cap">Y</span>ou are not a coach who teaches confidence. You are someone who has walked through the quiet devastation of losing it — at six years old, in a kindergarten dress, with a crayon mark that rewrote how you moved through the world for decades. You know what it costs to hold back a suggestion, to swallow an opinion, to shrink before anyone gets the chance to reject you. And because you know it so intimately, you don't teach your clients out of their fear. You sit inside it with them, until they find their own way out.</p>
+    <p>What strikes me most across your sixteen answers is this: you kept using the word "space." You create space. You hold space. You open space. And the people in your life — the young woman navigating love, the children who go home and tell their parents about you, the colleagues who suddenly share things they never intended to — they all found something in your presence that most people spend their whole lives searching for: the permission to be exactly who they are, without performance, without punishment. That is not a technique you learned. That is who you are.</p>
+    <p>Here is the question I want to leave with you: the six-year-old girl who was marked by someone else's crayon became a woman who helps children reclaim their identity, their voice, their genius. What would it mean to give that same grace — that same radical belief — to yourself? Because the work you are most afraid of doing — showing up fully, at 100%, for MindSpark — is the same work you ask of every child who walks through your door. Believe in yourself. Trust the process. You already know how.</p>
+  </div>
+</div>
+
+<!-- SECTION 2: ARCHETYPE -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">2</div>
+    <div class="sec-label">Your archetype</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="arch-hero">
+    <div class="arch-name">The Wound Keeper · The Space Maker</div>
+    <div class="arch-tagline">She heals in others what was never healed in her — and that is her greatest authority.</div>
+    <div class="arch-cols">
+      <div class="arch-item">
+        <div class="arch-key">Famous examples</div>
+        <div class="arch-val">Brené Brown · Oprah Winfrey · Fred Rogers</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-key">Superpower</div>
+        <div class="arch-val">You make people feel so seen they say things they never planned to say — and discover themselves in the process.</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-key">Kryptonite</div>
+        <div class="arch-val">You pour belief into others freely, yet withhold it from yourself — playing small while helping others play big.</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-key">Signature move</div>
+        <div class="arch-val">"Can I share something with you?" — three words that disarm resistance and create safety instantly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: THE FOUR CIRCLES -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">3</div>
+    <div class="sec-label">The four circles</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="circles-grid">
+    <div class="c-card c-love">
+      <div class="c-title"><span class="c-dot"></span>What you love</div>
+      <div class="c-items">Deep, judgment-free conversations<br>Witnessing someone's moment of clarity<br>Creating space for breakthroughs<br>Volunteering at personal development events<br>Business clarity and purpose conversations</div>
+    </div>
+    <div class="c-card c-good">
+      <div class="c-title"><span class="c-dot"></span>What you're good at</div>
+      <div class="c-items">Creating trust through presence, not technique<br>Opening space for the unspoken to be spoken<br>Asking questions that reveal hidden answers<br>Holding radical belief in people before they do<br>Going first — leading with vulnerability</div>
+    </div>
+    <div class="c-card c-need">
+      <div class="c-title"><span class="c-dot"></span>What the world needs</div>
+      <div class="c-items">Children who know they are capable and creative<br>Adults who can regulate emotions without drama<br>Families with real, not performed, connection<br>Workplaces where people are authentically heard<br>A generation raised to say "I can"</div>
+    </div>
+    <div class="c-card c-paid">
+      <div class="c-title"><span class="c-dot"></span>What you can be paid for</div>
+      <div class="c-items">1-on-1 child and teen coaching<br>Shape My World youth programs<br>Corporate emotional resilience training<br>Parent workshops and family coaching<br>Group coaching and camps</div>
+    </div>
+  </div>
+  <div class="overlap-grid">
+    <div class="ov-card ov-passion">
+      <div class="ov-bar"></div>
+      <div class="ov-title">Passion — love ∩ good at</div>
+      <div class="ov-desc">You lose yourself in conversations where someone discovers themselves. You embody the belief that makes breakthroughs possible.</div>
+    </div>
+    <div class="ov-card ov-mission">
+      <div class="ov-bar"></div>
+      <div class="ov-title">Mission — love ∩ world needs</div>
+      <div class="ov-desc">Children need someone who believes in their genius before they do. You've been that person since a six-year-old girl decided her silence would become someone else's voice.</div>
+    </div>
+    <div class="ov-card ov-vocation">
+      <div class="ov-bar"></div>
+      <div class="ov-title">Vocation — world needs ∩ paid for</div>
+      <div class="ov-desc">Companies need resilient teams. Parents need tools. Children need coaches. The market exists — and you stand at the intersection of all three.</div>
+    </div>
+    <div class="ov-card ov-profession">
+      <div class="ov-bar"></div>
+      <div class="ov-title">Profession — good at ∩ paid for</div>
+      <div class="ov-desc">Your ability to shift perspective and build creative confidence is not just a gift — it is a trainable system you can deliver at scale.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: NICHE -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">4</div>
+    <div class="sec-label">Your niche — the bullseye</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="niche-box">
+    <div class="niche-row">
+      <div class="niche-key">Who</div>
+      <div class="niche-val">Children aged 6–17 who are quiet, withdrawn, or labelled "difficult" — and the working adults in companies who never learned to regulate their emotions as children.</div>
+    </div>
+    <div class="niche-row">
+      <div class="niche-key">Problem</div>
+      <div class="niche-val">They perform connection while starving for it. Children hold back their genius because the environment punishes authenticity. Adults replay emotional chaos because nobody gave them the tools to stop.</div>
+    </div>
+    <div class="niche-row">
+      <div class="niche-key">Differentiator</div>
+      <div class="niche-val">You don't teach from a textbook. You teach from the wound. You lived the silence, the shrinking, the held-back suggestions — and you found the way out. That lived authority makes you the only coach who doesn't just understand their struggle intellectually. You've been inside it.</div>
+    </div>
+    <div class="test-phrase">"I help children who feel like something is wrong with them discover that what they thought was their flaw is actually their greatest gift — and I train companies to build teams that can move from emotional chaos to peace in real time."</div>
+  </div>
+</div>
+
+<!-- SECTION 5: ONE THING -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">5</div>
+    <div class="sec-label">The one thing — your 90-day focus</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="one-thing">
+    <div class="ot-label">If you do one thing for the next 90 days</div>
+    <div class="ot-sentence">Sign your first three corporate emotional resilience contracts.</div>
+    <div class="ot-why">Your child coaching work is your heart — but corporate contracts are your runway. Three contracts at a meaningful fee gives you the financial stability to build the resort vision, serve more children, and stop operating from scarcity. You already have the methodology. You are not waiting for readiness. You are waiting for courage.</div>
+    <div class="actions">
+      <div class="ac"><div class="ac-when">Today</div><div class="ac-text">Write your one-page corporate offer — who it's for, what shifts, and what it costs.</div></div>
+      <div class="ac"><div class="ac-when">This week</div><div class="ac-text">Identify five companies where you know someone in HR. Send a personal conversation starter.</div></div>
+      <div class="ac"><div class="ac-when">This month</div><div class="ac-text">Run one complimentary 90-min resilience session for a team. Collect testimonials.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: BIZ CHANGES -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">6</div>
+    <div class="sec-label">How this changes your business</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="biz-grid">
+    <div class="biz">
+      <div class="biz-icon">📣</div>
+      <div class="biz-title">Marketing changes</div>
+      <div class="biz-text">Stop marketing features. Start marketing the transformation — from "I cannot" to "I can" for children, from emotional chaos to resilience for adults. Your lived story IS your marketing.</div>
+    </div>
+    <div class="biz">
+      <div class="biz-icon">🤝</div>
+      <div class="biz-title">Sales changes</div>
+      <div class="biz-text">Stop pitching programs. Start opening conversations. Ask companies: "What happens to productivity when your team can't regulate under pressure?" Let them sell themselves.</div>
+    </div>
+    <div class="biz">
+      <div class="biz-icon">📦</div>
+      <div class="biz-title">Offer and pricing</div>
+      <div class="biz-text">Package child coaching into a 6-session signature program with a parent debrief. Your corporate work should be priced as a half-day or full-day engagement, not hourly.</div>
+    </div>
+    <div class="biz">
+      <div class="biz-icon">🚫</div>
+      <div class="biz-title">What to say no to</div>
+      <div class="biz-text">Say no to underpricing out of fear. Say no to clients who want a quick fix. Say no to any work that pulls you away from children and emotional resilience — that is your lane.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: CONTENT PILLARS -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">7</div>
+    <div class="sec-label">Your three content pillars</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="pillar p1">
+    <div class="pillar-hd"><span class="pillar-num">1</span><div class="pillar-title">The quiet child nobody understood</div></div>
+    <ul class="pillar-posts">
+      <li>"My classmate drew on my dress when I was six. That one moment kept me silent for decades."</li>
+      <li>"Your child isn't difficult. They're expressing what they don't have the words for yet."</li>
+      <li>"What I learned from coaching a teenager who hadn't spoken her truth in three years."</li>
+    </ul>
+  </div>
+  <div class="pillar p2">
+    <div class="pillar-hd"><span class="pillar-num">2</span><div class="pillar-title">Peace is not found after the storm</div></div>
+    <ul class="pillar-posts">
+      <li>"The club setup that broke at midnight — and what it taught me about emotional resilience."</li>
+      <li>"You don't need to wait until you're calm to take action. Here's what I do instead."</li>
+      <li>"Three questions I ask myself when I feel the drama pulling me under."</li>
+    </ul>
+  </div>
+  <div class="pillar p3">
+    <div class="pillar-hd"><span class="pillar-num">3</span><div class="pillar-title">The genius hiding inside every child</div></div>
+    <ul class="pillar-posts">
+      <li>"A parent messaged me to say her daughter speaks highly of me. Here's what we worked on."</li>
+      <li>"Why the most 'well-behaved' children are sometimes the ones most at risk."</li>
+      <li>"What happens when a child finally feels safe enough to say what they really think."</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 8: MONETISATION -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">8</div>
+    <div class="sec-label">Three monetisation paths</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="mono-grid">
+    <div class="mono">
+      <div class="mono-path">Path 1 · Highest probability</div>
+      <div class="mono-title">Corporate emotional resilience programs</div>
+      <div class="mono-proj">RM 3,000–8,000 per engagement · 6–12 engagements per year</div>
+      <div class="mono-acts">1. Build a one-page corporate deck this week<br>2. Approach 5 HR contacts in your network<br>3. Offer one complimentary pilot session to generate a case study</div>
+    </div>
+    <div class="mono m2">
+      <div class="mono-path">Path 2 · Highest ceiling</div>
+      <div class="mono-title">Shape My World signature youth program (licensed)</div>
+      <div class="mono-proj">RM 500–1,500 per child cohort · licensed to schools and centres</div>
+      <div class="mono-acts">1. Document your full methodology into a program guide<br>2. Pilot with one school or community centre<br>3. Build a licensing framework so others can deliver it under your brand</div>
+    </div>
+    <div class="mono m3">
+      <div class="mono-path">Path 3 · Most aligned with values</div>
+      <div class="mono-title">The MindSpark Resort — community for seniors and children</div>
+      <div class="mono-proj">Long-term vision · begins as a retreat programme</div>
+      <div class="mono-acts">1. Run your first 2-day retreat this year — small, intimate, proof of concept<br>2. Document the transformation and build a waiting list<br>3. Let the resort grow from the community you're already building</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 9: AI EMPLOYEES -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">9</div>
+    <div class="sec-label">Your top 3 AI employees</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="ai-card">
+    <div class="ai-icon" style="background:#EEEDFE;color:#3C3489">✦</div>
+    <div>
+      <div class="ai-name">AI Marketing Employee — The Story Amplifier</div>
+      <div class="ai-out">Turns your lived stories, coaching moments, and pull quotes into weekly LinkedIn content across your three pillars — without you spending hours writing.</div>
+      <div class="ai-why">Your content is already inside you. You just need a system to pull it out consistently.</div>
+    </div>
+  </div>
+  <div class="ai-card">
+    <div class="ai-icon" style="background:#E1F5EE;color:#085041">◎</div>
+    <div>
+      <div class="ai-name">AI Sales Employee — The Conversation Opener</div>
+      <div class="ai-out">Drafts personalised outreach messages to HR managers and company leaders, follows up on proposals, and keeps your pipeline warm so no conversation falls through the cracks.</div>
+      <div class="ai-why">Your biggest revenue gap is not ability — it's follow-through on corporate outreach. This employee closes that gap.</div>
+    </div>
+  </div>
+  <div class="ai-card">
+    <div class="ai-icon" style="background:#FAECE7;color:#4A1B0C">⬡</div>
+    <div>
+      <div class="ai-name">AI Operations Employee — The Program Builder</div>
+      <div class="ai-out">Helps you document, structure, and package your methodology into replicable programs, contracts, worksheets, and parent resources so MindSpark scales beyond your hours.</div>
+      <div class="ai-why">Your IP lives in your head. Getting it onto paper and into systems is the difference between a practice and a business.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 10: ORBIT -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">10</div>
+    <div class="sec-label">Your 5-person orbit</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="orbit-grid">
+    <div class="orb">
+      <div class="orb-role">The mentor</div>
+      <div class="orb-text">A coach or consultant who has successfully taken a personal development methodology into the corporate market. Seek someone who has licensed their IP or built a scalable program.</div>
+    </div>
+    <div class="orb">
+      <div class="orb-role">The peer</div>
+      <div class="orb-text">Another heart-led coach in Malaysia building at a similar stage. Someone who will challenge you, celebrate you, and hold you to your 100%.</div>
+    </div>
+    <div class="orb">
+      <div class="orb-role">The hire</div>
+      <div class="orb-text">A part-time coordinator who handles scheduling, follow-ups, and admin — so your hours go entirely to coaching and business development, not logistics.</div>
+    </div>
+    <div class="orb">
+      <div class="orb-role">The partner</div>
+      <div class="orb-text">An HR consultant or corporate trainer with existing company relationships who can co-deliver or refer your emotional resilience programs to their clients.</div>
+    </div>
+    <div class="orb span2">
+      <div class="orb-role">The audience</div>
+      <div class="orb-text">Parents in Penang who feel helpless watching their child struggle — and HR managers who are tired of watching talented people burn out under pressure. Both are already looking for you. You just need to be visible.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 11: ENERGY MAP -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">11</div>
+    <div class="sec-label">Your energy map</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="energy-grid">
+    <div class="en en-feed">
+      <div class="en-label">What feeds you</div>
+      <div class="en-items">Deep one-on-one conversations where someone discovers something new about themselves<br><br>Volunteering behind the scenes — generating energy for others' breakthroughs<br><br>Business conversations that bring clarity about direction, purpose, and next steps</div>
+    </div>
+    <div class="en en-drain">
+      <div class="en-label">What drains you</div>
+      <div class="en-items">The internal negotiation of "not good enough" that happens before every bold action<br><br>Underpricing your work out of fear of rejection<br><br>Admin, logistics, anything that isn't coaching or genuinely connecting</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 12: STOP DOING -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">12</div>
+    <div class="sec-label">What to stop doing</div>
+  </div>
+  <div class="sec-divider"></div>
+  <ul class="stop-list">
+    <li><span class="stop-x">✕</span><span class="stop-text">Stop comparing yourself to coaches with more experience — your authority comes from lived experience, not credentials.</span></li>
+    <li><span class="stop-x">✕</span><span class="stop-text">Stop discounting your fees before a client even asks — you are negotiating against yourself.</span></li>
+    <li><span class="stop-x">✕</span><span class="stop-text">Stop waiting until you feel "ready" — readiness is a feeling that arrives after action, not before it.</span></li>
+    <li><span class="stop-x">✕</span><span class="stop-text">Stop doing everything alone — your kryptonite is trying to be coach, marketer, salesperson, and admin simultaneously.</span></li>
+    <li><span class="stop-x">✕</span><span class="stop-text">Stop holding your methodology in your head — document it, package it, protect it. Your IP is your most valuable asset.</span></li>
+  </ul>
+</div>
+
+<!-- SECTION 13: 12-MONTH HORIZON -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">13</div>
+    <div class="sec-label">The 12-month horizon</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="horizon-text">
+    <p>It is a Tuesday morning in June 2027. You wake up without an alarm — not because you have nowhere to be, but because you've structured your week so that mornings belong to you and your mother. Breakfast together, a walk, the kind of unhurried conversation that fills you up. By 9am you're at your desk, and your AI Marketing Employee has already drafted three LinkedIn posts from the story you shared last week — the one about the girl who hadn't spoken her truth in three years. You edit one, schedule it, and close the laptop.</p>
+    <p>You have two child coaching sessions in the afternoon and a corporate emotional resilience workshop on Thursday with a team of 35 at a logistics company in Penang. That contract alone covers your month. You have two more corporate enquiries in your inbox — both referred by the HR manager you met at a networking event in January. Your Shape My World program is running at two schools this term. Parents are messaging to say their children are different — lighter, louder, more themselves.</p>
+    <p>Your income is stable enough that you've started a savings account for the resort. It's not built yet. But it's no longer just a dream you hold privately. It's a plan. And you — the woman who once wouldn't raise her hand in a meeting — are the one doing the building.</p>
+  </div>
+</div>
+
+<!-- SECTION 14: 5-YEAR HORIZON -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">14</div>
+    <div class="sec-label">The 5-year horizon</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="horizon-text">
+    <p>By 2031, MindSpark Coaching is not a solo practice. It is a recognised methodology — delivered by trained coaches you have certified, running in schools across Penang and beyond, and licensed to corporate partners who want to build emotionally resilient cultures. Your name is known not because you chased visibility, but because the children you coached grew up and told their stories — and those stories pointed back to you.</p>
+    <p>The resort exists. Not grand, not complicated — but real. A place where seniors and children share meals, swap stories, and remind each other that life, at both its beginning and its end, is most beautiful when it is lived honestly. You sit in the middle of both, as you always have — listening, holding space, believing in people before they believe in themselves. That is your Ikigai. It was always this. And now the whole world can see it.</p>
+  </div>
+</div>
+
+<!-- SECTION 15: PULL QUOTES -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">15</div>
+    <div class="sec-label">Your pull quotes</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="quote-card">
+    <div class="q-mark">"</div>
+    <div class="q-text">I feel very joyful and satisfied when she discovers something, and I feel so fulfilled when she feels released and happy through our conversations.</div>
+    <div class="q-attr">— Coachtracy · June 2026</div>
+  </div>
+  <div class="quote-card">
+    <div class="q-mark">"</div>
+    <div class="q-text">You have the choice to have a good relationship with yourself and the people that are important to you. Despite all the upset or anger or any breakdown, you are still able to have peace for yourself.</div>
+    <div class="q-attr">— Coachtracy · June 2026</div>
+  </div>
+  <div class="quote-card">
+    <div class="q-mark">"</div>
+    <div class="q-text">I just focus on the solution. Instead of making a huge drama about this problem, I focus on the solution and taking action — that's where I make peace with the problem.</div>
+    <div class="q-attr">— Coachtracy · June 2026</div>
+  </div>
+</div>
+
+<!-- SECTION 16: DAILY MANTRA -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">16</div>
+    <div class="sec-label">Your daily mantra</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="mantra-box">
+    <div class="mantra-label">Say this every morning</div>
+    <div class="mantra-line">I believe in others because I have learned to believe in myself.</div>
+    <div class="mantra-line">I create space, and in that space, people become who they truly are.</div>
+    <div class="mantra-line">I show up at 100% — because the children waiting for me deserve nothing less.</div>
+  </div>
+</div>
+
+<!-- SECTION 17: BOOKS & PODCASTS -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">17</div>
+    <div class="sec-label">3 books · 3 podcasts curated for you</div>
+  </div>
+  <div class="sec-divider"></div>
+  <div class="book-grid">
+    <div class="book"><span class="book-badge bb-book">Book</span><div><div class="book-title">The Gifts of Imperfection — Brené Brown</div><div class="book-why">You coach others through shame and unworthiness. This book will help you apply the same grace to yourself — especially the chapters on letting go of what people think.</div></div></div>
+    <div class="book"><span class="book-badge bb-book">Book</span><div><div class="book-title">Untamed — Glennon Doyle</div><div class="book-why">A memoir about a woman who spent decades performing the version of herself the world expected — and what happened when she stopped. You will recognise yourself on every page.</div></div></div>
+    <div class="book"><span class="book-badge bb-book">Book</span><div><div class="book-title">The Prosperous Coach — Rich Litvin & Steve Chandler</div><div class="book-why">Written for coaches who are brilliant in a room but struggle with the business side. The core message — that one conversation can change everything — is already how you operate. This gives you the framework to do it deliberately.</div></div></div>
+    <div class="book"><span class="book-badge bb-pod">Podcast</span><div><div class="book-title">The Tim Ferriss Show — Tim Ferriss</div><div class="book-why">Long-form conversations with world-class performers about how they think, work, and recover. Feeds your love of deep, energising conversation.</div></div></div>
+    <div class="book"><span class="book-badge bb-pod">Podcast</span><div><div class="book-title">How to Fail — Elizabeth Day</div><div class="book-why">Interviews where guests talk about their failures and what those failures taught them. Perfect for someone who fears not being good enough. Every episode is a reframe.</div></div></div>
+    <div class="book"><span class="book-badge bb-pod">Podcast</span><div><div class="book-title">On Purpose — Jay Shetty</div><div class="book-why">A monk turned coach who interviews leaders about meaning, purpose, and transformation. His approach — rooted in presence and belief in human potential — mirrors your own coaching philosophy.</div></div></div>
+  </div>
+</div>
+
+<!-- SECTION 18: NEXT STEPS -->
+<div class="section reveal">
+  <div class="sec-header">
+    <div class="sec-num">18</div>
+    <div class="sec-label">Your next steps</div>
+  </div>
+  <div class="sec-divider"></div>
+  <ul class="closing-steps">
+    <li class="cs"><span class="cs-when">Today</span><span class="cs-text">Write your one-page corporate emotional resilience offer. Who it's for, what shifts, and what it costs. Done before midnight.</span></li>
+    <li class="cs"><span class="cs-when">This week</span><span class="cs-text">Share your first LinkedIn post using one of the three pull quotes above. No editing into perfection. Post it raw. See what comes back.</span></li>
+    <li class="cs"><span class="cs-when">This month</span><span class="cs-text">Have five conversations with parents or HR managers. Not pitches — conversations. Ask what they're struggling with. Listen like only you can.</span></li>
+  </ul>
+</div>
+
+<div class="compass reveal">Your Ikigai is your compass. When in doubt, return to this page.</div>
+
+</div><!-- end .wrap -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Coachtracy · MindSpark Coaching</div>
+  <p>Ikigai Blueprint · Generated June 2026 · Penang, Malaysia<br>
+  To print: File → Print → Save as PDF · Recommended paper: A4, portrait</p>
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

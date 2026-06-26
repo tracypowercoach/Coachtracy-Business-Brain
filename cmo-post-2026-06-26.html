@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMO Daily Post · 26 June 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);}
+  .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);}
+  .t-grn{background:#e7f6ee;color:var(--good);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+
+  /* LinkedIn post card */
+  .lipost{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:20px 22px;margin-bottom:14px;}
+  .lihead{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .av{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex-shrink:0;}
+  .lihead .nm{font-weight:700;font-size:15px;line-height:1.3;}
+  .lihead .mt{font-size:12px;color:var(--gray-text);}
+  .post{font-size:15px;line-height:1.7;white-space:pre-line;color:var(--ink);}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--gray-light);}
+  .chip{font-size:12px;font-weight:600;background:var(--gray-light);color:var(--gray-text);padding:5px 11px;border-radius:var(--pill);}
+  .score-row{display:inline-flex;align-items:center;gap:8px;background:#e7f6ee;color:var(--good);font-weight:700;font-size:13px;padding:6px 14px;border-radius:var(--pill);margin-top:10px;}
+
+  /* Diagnostic */
+  .diag{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .diag h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:14px;}
+  .diag-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-light);font-size:14px;}
+  .diag-row:last-child{border-bottom:none;}
+  .diag-label{font-weight:600;}
+  .diag-note{font-size:12px;color:var(--gray-text);flex:1;margin:0 12px;}
+  .badge-pass{background:#e7f6ee;color:var(--good);font-size:11px;font-weight:700;padding:2px 10px;border-radius:var(--pill);}
+  .diag-total{font-size:16px;font-weight:800;margin-top:10px;color:var(--primary);}
+
+  /* Draft label */
+  .draft-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);background:#fdf1de;border:1px solid #f5c36a;border-radius:var(--pill);padding:3px 10px;display:inline-block;margin-bottom:10px;}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">CMO · Daily post</div>
+      <h1>Today's post, in your voice</h1>
+      <div class="d">Pillar: Workplace Stress · Variation B Story-Flow · Friday 26 June 2026</div>
+    </div>
+
+    <!-- DRAFT NOTICE -->
+    <div style="margin-bottom:16px;">
+      <span class="draft-label">Draft for your approval · not published</span>
+    </div>
+
+    <!-- LINKEDIN CARD -->
+    <div class="lipost">
+      <div class="lihead">
+        <div class="av">TP</div>
+        <div>
+          <div class="nm">Tracy · 1st</div>
+          <div class="mt">Power Coach · now</div>
+        </div>
+      </div>
+      <div class="post">The office looks fine. That's the problem.
+
+Everyone's at their desks. Meetings are running. Targets are being hit.
+
+And behind all of it, someone is barely holding it together.
+
+I see this in my coaching work every week.
+
+A team member who used to be sharp now takes twice as long on simple tasks. A manager who was always first to speak is now quiet in every meeting.
+
+Nobody's flagged it. Nobody's asked. Because on the surface, things look fine.
+
+Workplace stress doesn't announce itself.
+
+It builds quietly. A skipped lunch here. A short reply there. A Sunday evening that feels like dread instead of rest.
+
+By the time it becomes visible, the person has already been carrying it alone for months.
+
+The cost isn't just their wellbeing. It's the quality of their decisions. The energy they bring. Whether they stay or start quietly looking elsewhere.
+
+If you manage people, the most important question right now isn't "are targets being met?"
+
+It's "how is my team actually doing?"
+
+One honest check-in this week. Not a performance review. Not a strategy meeting. Just asking and actually listening.
+
+You might be surprised what comes out when people feel safe enough to tell the truth.
+
+P.S. If you're the one carrying the weight quietly, you don't have to do it alone. DM me.</div>
+      <div class="chips">
+        <span class="chip">~1,310 chars</span>
+        <span class="chip">Hook: Pattern Interrupt</span>
+        <span class="chip">Variation B · Story-Flow</span>
+        <span class="chip">No em dashes</span>
+        <span class="chip">1 CTA only</span>
+      </div>
+      <div><span class="score-row">Invisibility Diagnostic: 4 / 4</span></div>
+    </div>
+
+    <!-- HOOK OPTIONS + PUBLISH CHECK -->
+    <div class="grid2">
+      <div class="card">
+        <h4>Hook options</h4>
+        <div class="row">The office looks fine. That's the problem.<span class="tagi t-grn">chosen</span></div>
+        <div class="row">Your best employees aren't underperforming. They're exhausted.</div>
+        <div class="row">Stress at work is not a personal problem.</div>
+        <div class="row">She kept saying she was fine. She quit 3 weeks later.</div>
+      </div>
+      <div class="card">
+        <h4>Publish check</h4>
+        <div class="row">Stops the scroll<span class="tagi t-grn">done</span></div>
+        <div class="row">Sounds like a specific human<span class="tagi t-grn">done</span></div>
+        <div class="row">Clear position taken<span class="tagi t-grn">done</span></div>
+        <div class="row">One CTA only<span class="tagi t-grn">done</span></div>
+        <div class="row">No em dashes or AI phrases<span class="tagi t-grn">done</span></div>
+      </div>
+    </div>
+
+    <!-- INVISIBILITY DIAGNOSTIC -->
+    <div class="sec">Invisibility Diagnostic</div>
+    <div class="diag">
+      <h4>Score · 4 dimensions</h4>
+      <div class="diag-row">
+        <span class="diag-label">Voice</span>
+        <span class="diag-note">Reads like a coach who sees this daily, not a generic post about burnout</span>
+        <span class="badge-pass">1 / 1</span>
+      </div>
+      <div class="diag-row">
+        <span class="diag-label">POV</span>
+        <span class="diag-note">Clear position: stress is hidden and leaders are not asking the right question</span>
+        <span class="badge-pass">1 / 1</span>
+      </div>
+      <div class="diag-row">
+        <span class="diag-label">Specificity</span>
+        <span class="diag-note">Skipped lunch, Sunday evening dread, quiet in meetings: observable, real details</span>
+        <span class="badge-pass">1 / 1</span>
+      </div>
+      <div class="diag-row">
+        <span class="diag-label">Asking</span>
+        <span class="diag-note">Emotional resonance through the body, direct DM ask in P.S.</span>
+        <span class="badge-pass">1 / 1</span>
+      </div>
+      <div class="diag-total">Total: 4 / 4</div>
+    </div>
+
+    <!-- PINNED COMMENTS -->
+    <div class="sec">Pinned comment options</div>
+
+    <div class="card">
+      <h4>Option 1 · Extend</h4>
+      <div style="font-size:15px;line-height:1.7;">The thing nobody talks about: by the time someone finally opens up, they've usually rehearsed that conversation in their head for weeks. They were waiting for a signal that it was safe to say something. Sometimes all it takes is one person asking with no agenda attached.</div>
+    </div>
+
+    <div class="card">
+      <h4>Option 2 · Humanise</h4>
+      <div style="font-size:15px;line-height:1.7;">Writing this after a session this week where someone said "I thought I was just bad at my job." They weren't. They'd been running on fumes for 7 months with no one noticing. That's what got me thinking about this post.</div>
+    </div>
+
+    <div class="card">
+      <h4>Option 3 · CTA amplifier</h4>
+      <div style="font-size:15px;line-height:1.7;">If this is landing for you, whether you're a leader who wants to handle this better or someone who's been carrying it quietly, DM me the word PRESSURE. I'll share what I've seen actually help.</div>
+    </div>
+
+    <!-- CLOSING NOTE -->
+    <div class="note">Post is ready. <b>Review the pinned comment options and pick one to deploy after publishing.</b> The DM CTA in the P.S. is intentionally open. If you have a specific offer or resource, swap "DM me" for "DM me [KEYWORD]" before posting.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.lipost,.diag,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
